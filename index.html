@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Фитнес-трекер</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏋️ Фитнес-трекер</h1>
+  <button id="themeToggle">🌙</button>
+</header>
+
+<main class="container">
+
+  <!-- ДОБАВЛЕНИЕ + ФИЛЬТР -->
+  <section class="top-panel">
+
+    <div class="panel-card">
+      <h3>➕ Добавить тренировку</h3>
+      <form id="workoutForm">
+        <input type="date" id="date" required>
+        <input type="text" id="type" placeholder="Тип" required>
+        <input type="number" id="duration" placeholder="Мин" required>
+        <input type="number" id="calories" placeholder="Ккал" required>
+        <button type="submit">Добавить</button>
+      </form>
+    </div>
+
+    <div class="panel-card">
+      <h3>📅 Фильтр</h3>
+      <div class="filter">
+        <input type="date" id="fromDate">
+        <input type="date" id="toDate">
+        <button id="filterBtn">Применить</button>
+        <button onclick="render(workouts)">Сброс</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- РЕЗУЛЬТАТЫ + ДОСТИЖЕНИЯ -->
+  <section class="results-panel">
+
+    <div class="panel-card">
+      <h3>📊 Результаты</h3>
+      <div class="stats">
+        <div class="stat-card">
+          <span id="totalWorkouts">0</span>
+          <small>Тренировок</small>
+        </div>
+        <div class="stat-card">
+          <span id="totalCalories">0</span>
+          <small>Калорий</small>
+        </div>
+        <div class="stat-card">
+          <span id="streak">0</span>
+          <small>Серия</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>🏅 Достижения</h3>
+      <ul id="badges"></ul>
+    </div>
+
+  </section>
+
+  <!-- РЕКОМЕНДАЦИЯ -->
+  <section class="panel-card">
+    <h3>🧠 Рекомендация</h3>
+    <p id="recommendation"></p>
+  </section>
+
+  <!-- ТАБЛИЦА -->
+  <section class="panel-card">
+    <h2>📋 Тренировки</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Тип</th>
+          <th>Мин</th>
+          <th>Ккал</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <button class="export-btn" onclick="exportCSV()">📁 Экспорт CSV</button>
+  </section>
+
+  <!-- ГРАФИК -->
+  <section class="panel-card">
+    <h2>📈 Прогресс</h2>
+    <canvas id="progressChart"></canvas>
+    <p class="hint">Кликните по легенде, чтобы скрыть или показать показатели</p>
+  </section>
+
+</main>
+
+<footer>
+  Экзаменационный проект • HTML / CSS / JavaScript
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
